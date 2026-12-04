@@ -12,6 +12,7 @@ description: Generates formal documents for an owners' association (ejerforening
 3. **Draft in Markdown** in `outbox/YYYY-MM-DD-<doc>.md` using the structures below and in [document-types.md](document-types.md).
 4. **Review pass:** every date, amount, unit and name matches the source. Dates are consistent (a notice sent on day X meets the notice period for meeting day Y). Polish prose with `humanizer`.
 5. **Produce the final format the user wants:**
+   - PDF or print in the association's design: notices of meeting and agendas (`agenda`), letters, approval letters and stairwell notices (`notice`), sales notices (`sales_notice`) and invoices (`invoice`) go through `oa-document-design`. It renders the content from a data file with `design/style.toml`, so every document has the same letterhead and layout. Prefer it over the generic options below.
    - A shareable doc: use the `docs` skill / Claude Docs if available.
    - Word or PDF: use the `docx` or `pdf` skill if installed; otherwise give the Markdown and say which skill to install (`npx skills add anthropics/skills --skill docx`).
    - Google Doc in the association's Drive: use the Google Drive tools if connected, in the folder named in `CLAUDE.md`.
@@ -30,6 +31,8 @@ description: Generates formal documents for an owners' association (ejerforening
 | House rules (husorden) revision | current rules, decisions | show changes clearly; adoption requires the correct body |
 | Stairwell notice / newsletter | event, date, what residents must do | short, large type, date at top |
 | Proxy form (fuldmagt) | meeting, unit, owner | as required by bylaws |
+| Sales notice (salgsopslag) | unit, area, rooms, approved share value, improvements, chattels, viewing, deadline | price must be the approved maximum; allocation order from bylaws |
+| Invoice (faktura) | recipient, unit, items, amounts, VAT status | sequential number; bank details; see `oa-document-design` |
 
 ## Writing rules
 

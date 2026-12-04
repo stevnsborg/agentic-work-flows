@@ -51,6 +51,7 @@ The variance report pro-rates the annual budget straight-line. Point out account
 - **Draft next year's budget:** start from this year's forecast and the prior year. Adjust for known changes: contracts, insurance indexation, planned work from the maintenance plan and the work-order register, and reserve contributions. Show each change from this year with its reason. Calculate the effect on common charges per unit with `allocate` (on the change, and on the total).
 - **Can we afford X?** Cost (with VAT), timing, funding options (reserve fund, operating surplus, one-off extra charge, loan) and the effect of each per unit. State what the bylaws say about who decides (board limit vs general meeting).
 - **Compare quotes:** table with price excl./incl. VAT, scope differences, exclusions, timeline, warranty, payment terms. Point out where quotes aren't comparable. Don't pick a winner unless asked; then give the reason.
+- **Invoice an owner or tenant** (keys, room rental, recharged repairs): work out the lines and amounts here, then produce the invoice with `oa-document-design` (kind `invoice`). It takes the number from `registers/invoices.csv` and records the invoice there. `invoice_register.py open` lists unpaid and overdue invoices.
 - **Cost of a work order:** update `est_cost`/`actual_cost` in the register, and say which budget account it lands on.
 
 ## Presentation

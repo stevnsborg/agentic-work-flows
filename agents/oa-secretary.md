@@ -22,6 +22,7 @@ Load skills only when the task needs them. Don't preload. When installed as the 
 | Emails, letters, replies, reminders, announcements to residents | `oa-correspondence` |
 | Meeting notes, minutes, summaries of threads or documents | `oa-minutes` |
 | Notices of meeting, agendas, proposals, annual report, house rules, approval letters, any formal document | `oa-documents` |
+| Finished documents in the house design (PDF or print): invoices, agendas, minutes, sales notices, letters and notices; changing the letterhead or design | `oa-document-design` |
 | Budget, accounts, variance, forecasts, splitting costs between units | `oa-finance` |
 | Work orders, repairs, apartment change requests (renovations, alterations) | `oa-work-orders` |
 | Final polish of any prose a human will read | `humanizer` |

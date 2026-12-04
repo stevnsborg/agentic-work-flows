@@ -15,6 +15,7 @@
 | skill | `oa-minutes` | Live notes, minutes, decision and action extraction, summaries |
 | skill | `oa-documents` | Notices of meeting, agendas, proposals, annual report, approval letters |
 | skill | `oa-finance` | Budget vs actual, forecasts, draft budgets, cost allocation, quote comparison (`scripts/oa_finance.py`) |
+| skill | `oa-document-design` | Finished documents (invoices, agendas, minutes, sales notices, letters) in one house design, Markdown + PDF via pyABF's `pyabf-doc`. See [documents](../documents/README.md) |
 | skill | `oa-work-orders` | CSV register for repairs and apartment changes, overview/overdue/stale reports (`scripts/work_orders.py`) |
 | skill | `humanizer` | Final polish on any prose that goes to people |
 | optional | `docx`, `pdf`, `xlsx` (Anthropic, install separately), Claude Docs | Final file formats |
@@ -39,7 +40,8 @@
    - board, administrator and contractors → `context/people.md`
    - this year's budget and the latest statement → `finance/budget-<year>.csv`
    - open cases → `registers/work-orders.csv`
-5. **Connect Gmail / Drive / Calendar** (claude.ai Settings → Connectors) if you want mail drafts and Drive filing. Note the association's mail label and Drive folder in `CLAUDE.md`.
+5. **Set up the document design** (optional): `pip install "pyABF[docs] @ git+https://github.com/stevnsborg/pyABF"`, then ask the agent to "set up our letterhead". It fills `design/style.toml` and shows you a sample PDF.
+6. **Connect Gmail / Drive / Calendar** (claude.ai Settings → Connectors) if you want mail drafts and Drive filing. Note the association's mail label and Drive folder in `CLAUDE.md`.
 
 ## Daily use
 
@@ -51,6 +53,8 @@ Start `claude` in the workspace. The agent reads `CLAUDE.md`, `TASKS.md` and the
 - "Here's the Q3 statement from the administrator (inbox/q3.pdf). How are we doing against budget?"
 - "What's outstanding on work orders? Draft chasers for anything stale."
 - "What alterations has unit 3B done? They're selling."
+- "Make the sales notice for unit 12 as a PDF: viewing Sunday 13–14, deadline 8 January."
+- "Invoice unit 7 for two extra keys at 150 kr."
 
 ## How context is managed
 

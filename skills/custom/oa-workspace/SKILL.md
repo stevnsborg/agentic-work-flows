@@ -20,6 +20,10 @@ context/
   bylaws.md             # bylaws / house rules, or pointers to where they are
 registers/
   work-orders.csv       # see oa-work-orders
+  invoices.csv          # invoice numbers and payment status, see oa-document-design
+design/
+  style.toml            # house style for all documents: letterhead, colours, bank details
+data/                   # one data file per formatted document (<date>-<kind>-<slug>.toml)
 finance/
   budget-<year>.csv     # see oa-finance
 notes/                  # raw meeting notes and finished minutes, YYYY-MM-DD-<topic>.md
@@ -32,8 +36,9 @@ log/<YYYY-MM>.md        # one line per session or finished task
 
 1. Copy [template/](template/) into the target folder (don't overwrite existing files).
 2. Interview the user briefly and fill in `CLAUDE.md`: association name and address, number of units, board members and roles, administrator, financial year, default language and tone, email signature, where bylaws and accounts live. Ask at most five questions at a time, and leave `[[?]]` for anything they don't know yet.
-3. If Gmail, Google Drive or Calendar tools are connected, ask whether to use them and record the answer (and any label or folder names) in `CLAUDE.md`.
-4. Recommend keeping the workspace in a **private** repo or a local folder only. It holds owners' personal data.
+3. Fill in `design/style.toml` from the same answers (name, address, CVR, bank details, sign-off). The `oa-document-design` skill takes it from there.
+4. If Gmail, Google Drive or Calendar tools are connected, ask whether to use them and record the answer (and any label or folder names) in `CLAUDE.md`.
+5. Recommend keeping the workspace in a **private** repo or a local folder only. It holds owners' personal data.
 
 ## What goes where
 
@@ -46,6 +51,7 @@ log/<YYYY-MM>.md        # one line per session or finished task
 | A work order or apartment change request | `registers/work-orders.csv` | see `oa-work-orders` |
 | A recurring term, abbreviation or nickname | `context/glossary.md` | `term — meaning` |
 | A house-style preference ("always sign as the board", "use 'du' not 'De'") | `CLAUDE.md` → House style | one bullet |
+| A design preference (logo, colours, letterhead, footer) | `design/style.toml` | see `oa-document-design` |
 
 Rules:
 - `decisions.md` is append-only. If a decision is changed, add a new line that refers to the old one.

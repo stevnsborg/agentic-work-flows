@@ -1,0 +1,26 @@
+# House style for every document the assistant produces (oa-document-design).
+# Change the design here, never in a single document. Fields: `pyabf-doc example style`.
+
+name = "[[Association name]]"
+tagline = "[[e.g. Andelsboligforening / Ejerforening]]"
+address_lines = ["[[Street and number]]", "[[Postcode and town]]"]
+cvr = "[[CVR]]"
+email = "[[board email]]"
+# phone = ""
+# website = ""
+bank_reg = "[[reg. no.]]"
+bank_account = "[[account no.]]"
+# logo = "logo.png"             # put the file in this folder
+language = "da"                 # "da" or "en"
+signature = "Bestyrelsen"
+# footer_text = "Administrator: ..."
+
+primary_color = "#1f3a5f"
+accent_color = "#c8553d"
+font_family = "Inter, 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif"
+font_size = 10.5
+page_size = "A4"
+margins_mm = 20
+
+# extra_css = "extra.css"       # visual tweaks for all documents
+# template_dir = "templates"    # <kind>.md.j2 files that replace the built-in structure

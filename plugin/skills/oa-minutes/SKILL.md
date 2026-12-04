@@ -32,7 +32,8 @@ General meeting minutes usually need the chair of the meeting (dirigent) to sign
 1. Each decision → one line in `context/decisions.md`.
 2. Each action item → `TASKS.md`.
 3. Work-order changes (approved changes, ordered repairs) → `registers/work-orders.csv`.
-4. Offer a draft cover email to the board (for comments) or to owners (for publication) via `oa-correspondence`.
+4. If the minutes are to be signed, printed or sent as PDF: render them in the house design with `oa-document-design` (kind `minutes`, started from the agenda's data file). The signature lines come from `signatures`.
+5. Offer a draft cover email to the board (for comments) or to owners (for publication) via `oa-correspondence`.
 
 ## Summaries of threads and documents
 

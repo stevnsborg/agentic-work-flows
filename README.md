@@ -145,6 +145,7 @@ scripts/
 | `oa-correspondence` | skill | Emails and letters to owners, contractors and the administrator (drafts only) |
 | `oa-minutes` | skill | Live notes, minutes, decisions and action items, summaries |
 | `oa-documents` | skill | Notices of general meeting, agendas, proposals, annual report, approval letters |
+| `oa-document-design` | skill | Invoices, agendas, minutes, sales notices and letters in one house design, Markdown + PDF (renders with [pyABF](https://github.com/stevnsborg/pyABF)'s `pyabf-doc`; see [workflows/documents](workflows/documents/README.md)) |
 | `oa-finance` | skill | Budget vs actual, forecasts, draft budgets, cost allocation by share, quote comparison |
 | `oa-work-orders` | skill | CSV register of repairs and apartment changes with overview, overdue and stale reports |
 
