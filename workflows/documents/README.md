@@ -11,6 +11,7 @@
 | Harness: when and how to make a document, facts rules, review, filing | `skills/custom/oa-document-design` (this repo) | the agent |
 | Design: letterhead, colours, font, language, bank details | `design/style.toml` in the association workspace (optional `extra.css`, `templates/`) | the user, set once |
 | Content: the variables of one document | `data/<date>-<kind>-<slug>.toml` in the workspace | the agent, from sources |
+| Data from the association's database (optional): owners, charges, sales, meetings, work orders, defects | pyABF `database/` API, `/generate/<template>/prefill` | the database |
 | Templates, layout, CSS, Markdown → HTML → PDF | [pyABF](https://github.com/stevnsborg/pyABF) `pyabf.documents`, CLI `pyabf-doc` | code |
 
 The same base template and stylesheet render every document kind, so a change to `style.toml` changes every document.
@@ -30,7 +31,7 @@ The same base template and stylesheet render every document kind, so a change to
 ## Steps
 
 1. **Design (once):** `pyabf-doc example style -o design/style.toml`, fill in from `CLAUDE.md`, add the logo and colours, render a sample and approve it.
-2. **Content:** gather the facts with the relevant skill. `pyabf-doc example <kind> -o data/<date>-<kind>-<slug>.toml`, then fill it in. Missing facts stay as `[[...]]`.
+2. **Content:** if the association runs the pyABF database API, `POST /generate/<template>/prefill` fills the data file and lists what is `missing`; invoices to owners are then issued with `POST /owner-invoices/issue` (number and charges in the database). Otherwise gather the facts with the relevant skill. `pyabf-doc example <kind> -o data/<date>-<kind>-<slug>.toml`, then fill it in. Missing facts stay as `[[...]]`.
 3. **Render:** `pyabf-doc render data/<file>.toml -o outbox/<date>-<slug> --html` gives Markdown and an HTML preview. Placeholders are listed.
 4. **Review:** figures against sources, dates, totals. Look at the layout when it's new or long. The user approves the Markdown.
 5. **Export:** `pyabf-doc pdf outbox/<file>.md --style design/style.toml`.

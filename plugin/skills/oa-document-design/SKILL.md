@@ -40,7 +40,12 @@ Design changes later (new logo, colours, a different footer) are edits to `desig
 
 ## 2. Content
 
-1. **Get the facts with the right skill first.** Agenda wording and bylaw checks: `oa-documents`. Minutes content: `oa-minutes`. Amounts: `oa-finance`. Unit and owner data: `context/units.md`. This skill only does the layout.
+0. **If the association runs the pyABF database API** (`CLAUDE.md` gives its URL), let it fill the data file. `POST <api>/generate/<template>/prefill` with the ids (`unit_id`, `meeting_id`, `sale_id`, `work_order_id`, `deficit_id`) returns `data` in the data-file format, `missing` (what the database doesn't hold) and `sources` (row ids). Templates: `owner-invoice`, `payment-reminder`, `sales-notice`, `agenda`, `minutes`, `work-order-letter`, `deficit-notice` (`GET <api>/generate/templates`). Save `data` as `data/<date>-<kind>-<slug>.toml` (or JSON), ask for or look up only the fields in `missing`, then continue at step 3. Rules:
+   - Owners' names come only from the API's identity store. Request `personal_data=false` when the document is a draft for review outside the board; names then stay `[[...]]`.
+   - **Invoices to owners are issued in the database, not in `registers/invoices.csv`:** `POST <api>/owner-invoices/issue` with `unit_id` and `charge_ids` assigns the number and links the charges, only after the user approves the draft. Re-render an issued invoice with `GET <api>/owner-invoices/{id}/document?format=pdf`. Never issue the same charges twice (the API answers 409).
+   - For an agenda, `POST <api>/meetings/{id}/items/suggest` stores the suggested items (budget deviations, arrears, sales, work orders, defects). Show them to the user before rendering; remove what the board doesn't want.
+   - Database figures are the source; don't override amounts in `overrides` without the user's say-so and a reason in the log.
+1. **Otherwise, get the facts with the right skill first.** Agenda wording and bylaw checks: `oa-documents`. Minutes content: `oa-minutes`. Amounts: `oa-finance`. Unit and owner data: `context/units.md`. This skill only does the layout.
 2. **Start the data file from the example:** `pyabf-doc example <kind> -o data/YYYY-MM-DD-<kind>-<slug>.toml`, then replace every value. Set `style = "../design/style.toml"` (the path is relative to the data file).
 3. **No invented facts.** A value you don't have stays as `"[[what is missing]]"`. Never fill in a price, date, name, account number or vote count to make the document look complete.
 4. **Kind-specific rules:**
