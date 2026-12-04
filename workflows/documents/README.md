@@ -46,10 +46,10 @@ The same base template and stylesheet render every document kind, so a change to
 
 | Kind | Typical use |
 |---|---|
-| `invoice` | Keys, room rental, recharged repairs; sequential numbers, VAT or not |
+| `invoice` | Keys, room rental, recharged repairs; sequential numbers, 25 % VAT by default (0 for exempt supplies) |
 | `agenda` | Board meeting, notice of general meeting (with `intro`), sub-items for proposals |
 | `minutes` | Board and general meetings; decisions, votes, actions, signature lines |
-| `sales_notice` | Andel or apartment for sale: price breakdown, facts, viewing, deadline |
+| `sales_notice` | Andel or apartment for sale: price breakdown with deductions (fradrag) from the valuation report, facts, viewing, deadline |
 | `notice` | Letters (approval of alterations, reminders) and stairwell notices |
 
 New kinds: a template in `design/templates/` that extends `base.md.j2` (see the skill's `fields.md`).

@@ -49,10 +49,10 @@ Design changes later (new logo, colours, a different footer) are edits to `desig
 2. **Start the data file from the example:** `pyabf-doc example <kind> -o data/YYYY-MM-DD-<kind>-<slug>.toml`, then replace every value. Set `style = "../design/style.toml"` (the path is relative to the data file).
 3. **No invented facts.** A value you don't have stays as `"[[what is missing]]"`. Never fill in a price, date, name, account number or vote count to make the document look complete.
 4. **Kind-specific rules:**
-   - `invoice`: get the number from `python3 <skill-dir>/scripts/invoice_register.py next registers/invoices.csv`. Numbers must run without gaps. Set `vat_rate = 0` unless `CLAUDE.md` says the association is VAT-registered. The `recipient.unit` is the unit number from `context/units.md`.
+   - `invoice`: get the number from `python3 <skill-dir>/scripts/invoice_register.py next registers/invoices.csv`. Numbers must run without gaps. VAT is 25 % by default (`vat_rate = 0.25`). Set `vat_rate = 0` on the invoice, or on a line, for exempt supplies or if `CLAUDE.md` says the association is not VAT-registered, and tell the user which you chose. The `recipient.unit` is the unit number from `context/units.md`.
    - `agenda`: for a general meeting, the mandatory items and the notice period come from the bylaws (`oa-documents` step 2). Put the formal notice text in `intro`.
    - `minutes`: start from the agenda's data file. Copy `meeting_type`, `date`, `place` and the item titles, or in Python use `Minutes.from_agenda`. Decisions must be exact resolutions (see `oa-minutes`). Every action has an owner and a due date, otherwise it renders as `[[?]]`.
-   - `sales_notice`: price = share value (andelsværdi) last approved by the general meeting + improvements approved by the board + chattels (løsøre). Take each figure from the valuation or board decision and cite it to the user. If pyABF holds the cooperative's model, `SalesNotice.from_unit(unit, "<no>", <year>)` fills area, rooms, share value, improvements and monthly charge. Allocation rules (`how_to_apply`) come from the bylaws.
+   - `sales_notice`: price = share value (andelsværdi) last approved by the general meeting + improvements approved by the board + chattels (løsøre) − deductions (fradrag). Deductions come from the valuer's report (vurderingsrapport): one `[[deductions]]` entry per item with `description`, `amount` and `reference` (the report's item number), and `valuation` names the report ("vurderingsrapport af 10. april 2026 ved ..."). Leave out an item only when the user confirms the seller has remedied it. Take each figure from the valuation report or board decision and cite it to the user. With the database API, register the report there (`POST <api>/valuation-reports` with its items) and let the prefill take the deductions; `POST <api>/valuation-reports/{id}/apply?sale_id=` stores them on the sale. If pyABF holds the cooperative's model, `SalesNotice.from_unit(unit, "<no>", <year>)` fills area, rooms, share value, improvements and monthly charge. Allocation rules (`how_to_apply`) come from the bylaws.
    - `notice`: key facts go in `[facts]` (Hvad / Hvornår / Hvor). The body stays short.
 5. **Polish free text only** (`description`, `body`, `notes`, `intro`) with `humanizer`. Don't touch figures, names or decisions.
 
@@ -64,7 +64,7 @@ pyabf-doc render data/<file>.toml -o outbox/<YYYY-MM-DD>-<slug> --html
 
 This writes `outbox/<...>.md` (and an HTML preview). Placeholders are listed on stderr. Then review:
 
-- Every number, date, name and unit matches its source. Totals add up (invoice: lines × price, VAT, total; sales notice: price breakdown).
+- Every number, date, name and unit matches its source. Totals add up (invoice: lines × price, VAT, total; sales notice: price breakdown, deductions subtracted).
 - Dates make sense: the due date is after the invoice date, the notice period is met, the deadline is before the takeover date.
 - No `[[...]]` left, or each one is listed for the user.
 - Look at the result once (`pdftoppm -r 60 -png <file>.pdf /tmp/preview` or the HTML file) when the design is new or the document is long. Check page breaks, an empty last page, and tables split badly. See the checklist in [design-guide.md](design-guide.md).

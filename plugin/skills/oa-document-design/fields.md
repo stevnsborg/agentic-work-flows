@@ -9,7 +9,7 @@ Data files are TOML (or JSON). Every file has `kind` and usually `style = "../de
 | `number` | Invoice number, sequential without gaps (`invoice_register.py next`) |
 | `issue_date` | Invoice date (default today) |
 | `due_date` / `payment_days` | Due date, or days after issue (default 14) |
-| `vat_rate` | Default VAT rate for all lines: `0` (not VAT-registered) or `0.25` |
+| `vat_rate` | Default VAT rate for all lines: `0.25` (default) or `0` (exempt / not VAT-registered) |
 | `reference` | Payment reference (default: the number) |
 | `notes` | Text under the totals |
 | `title` | Heading (default "Faktura <number>") |
@@ -52,7 +52,9 @@ An item can be a plain string: `items = ["Valg af dirigent", "Eventuelt"]`.
 |---|---|
 | `unit_number`, `address`, `floor` | Which unit |
 | `area`, `rooms` | m², number of rooms |
-| `share_value`, `improvements`, `chattels` | Andelsværdi, forbedringer, løsøre; total = the sum |
+| `share_value`, `improvements`, `chattels` | Andelsværdi, forbedringer, løsøre |
+| `[[deductions]]` | Fradrag from the valuation report: `description`, `amount` (positive), `reference` ("pkt. 3.1"). Total = share value + improvements + chattels − deductions |
+| `valuation` | The report the improvements and deductions come from; shown under the price |
 | `monthly_charge` | Boligafgift per month |
 | `available_from`, `deadline` | Takeover date, last day to register interest |
 | `viewings` | List of viewing times (text) |
