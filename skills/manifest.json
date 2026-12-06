@@ -44,10 +44,33 @@
       "skills": [
         { "name": "skill-creator", "path": "skills/skill-creator" },
         { "name": "mcp-builder", "path": "skills/mcp-builder" },
+        { "name": "frontend-design", "path": "skills/frontend-design" },
+        { "name": "canvas-design", "path": "skills/canvas-design" },
+        { "name": "algorithmic-art", "path": "skills/algorithmic-art" },
+        { "name": "theme-factory", "path": "skills/theme-factory" },
         { "name": "docx", "path": "skills/docx", "vendor": false, "note": "Proprietary license; install with `npx skills add anthropics/skills --skill docx`" },
         { "name": "pdf", "path": "skills/pdf", "vendor": false, "note": "Proprietary license; install with `npx skills add anthropics/skills --skill pdf`" },
         { "name": "pptx", "path": "skills/pptx", "vendor": false, "note": "Proprietary license; install with `npx skills add anthropics/skills --skill pptx`" },
         { "name": "xlsx", "path": "skills/xlsx", "vendor": false, "note": "Proprietary license; install with `npx skills add anthropics/skills --skill xlsx`" }
+      ]
+    },
+    {
+      "repo": "WordPress/agent-skills",
+      "ref": "trunk",
+      "license": "GPL-2.0-or-later",
+      "license_files": [],
+      "$comment": "GPL is not permissive, so these are listed but not vendored.",
+      "skills": [
+        { "name": "wordpress-router", "path": "skills/wordpress-router", "vendor": false, "note": "Classifies a WordPress codebase and routes to the right skill. Install with `npx skills add WordPress/agent-skills --skill wordpress-router`" },
+        { "name": "wp-wpcli-and-ops", "path": "skills/wp-wpcli-and-ops", "vendor": false, "note": "WP-CLI operations: search-replace, db export/import, plugins, themes, cache. Install with `npx skills add WordPress/agent-skills --skill wp-wpcli-and-ops`" },
+        { "name": "wp-block-themes", "path": "skills/wp-block-themes", "vendor": false, "note": "Block themes: theme.json, templates, template parts, style variations. Install with `npx skills add WordPress/agent-skills --skill wp-block-themes`" },
+        { "name": "wp-patterns", "path": "skills/wp-patterns", "vendor": false, "note": "Block patterns: starter pages, Query Loop layouts, pattern design. Install with `npx skills add WordPress/agent-skills --skill wp-patterns`" },
+        { "name": "wp-block-development", "path": "skills/wp-block-development", "vendor": false, "note": "Gutenberg block development. Install with `npx skills add WordPress/agent-skills --skill wp-block-development`" },
+        { "name": "wp-plugin-development", "path": "skills/wp-plugin-development", "vendor": false, "note": "Plugin architecture, hooks, settings, security. Install with `npx skills add WordPress/agent-skills --skill wp-plugin-development`" },
+        { "name": "wp-rest-api", "path": "skills/wp-rest-api", "vendor": false, "note": "Building and debugging REST API endpoints. Install with `npx skills add WordPress/agent-skills --skill wp-rest-api`" },
+        { "name": "wp-performance", "path": "skills/wp-performance", "vendor": false, "note": "Profiling and fixing WordPress performance. Install with `npx skills add WordPress/agent-skills --skill wp-performance`" },
+        { "name": "wp-playground", "path": "skills/wp-playground", "vendor": false, "note": "WordPress Playground: disposable local sites and previews. Install with `npx skills add WordPress/agent-skills --skill wp-playground`" },
+        { "name": "wp-env", "path": "skills/wp-env", "vendor": false, "note": "Local Docker WordPress with @wordpress/env. Install with `npx skills add WordPress/agent-skills --skill wp-env`" }
       ]
     }
   ]

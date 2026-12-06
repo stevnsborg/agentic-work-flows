@@ -1,0 +1,14 @@
+{
+  "width": 820, "height": 440, "background": "#fffdf7", "seed": 7,
+  "elements": [
+    {"type": "text", "x": 410, "y": 36, "text": "How a visitor signs up", "size": 28, "align": "center"},
+    {"type": "rect", "x": 40, "y": 140, "w": 180, "h": 100, "fill": "#a5d8ff", "label": "Landing page"},
+    {"type": "diamond", "x": 320, "y": 130, "w": 170, "h": 120, "fill": "#ffec99", "label": "Has\naccount?"},
+    {"type": "ellipse", "x": 600, "y": 60, "w": 180, "h": 100, "fill": "#b2f2bb", "fill_style": "solid", "label": "Log in"},
+    {"type": "rect", "x": 600, "y": 280, "w": 180, "h": 100, "fill": "#ffc9c9", "fill_style": "cross", "label": "Sign-up form"},
+    {"type": "arrow", "from": [222, 190], "to": [318, 190]},
+    {"type": "arrow", "points": [[490, 175], [560, 120], [598, 112]], "label": "yes"},
+    {"type": "arrow", "points": [[490, 205], [560, 300], [598, 325]], "label": "no", "dashed": true},
+    {"type": "text", "x": 40, "y": 410, "text": "sketch v1 - not final", "size": 16, "color": "#868e96"}
+  ]
+}

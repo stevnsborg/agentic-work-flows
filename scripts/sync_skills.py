@@ -79,6 +79,9 @@ def main():
 
     for source in sources:
         repo = source["repo"]
+        if not any(s.get("vendor", True) for s in source["skills"]):
+            print(f"==> {repo}: nothing to vendor (all skills have vendor: false), skipping")
+            continue
         locked = lock["sources"].get(repo, {})
         rev = source["ref"] if args.update or "commit" not in locked else locked["commit"]
         print(f"==> {repo} @ {rev}")

@@ -132,6 +132,10 @@ scripts/
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | MIT | Removes signs of AI-generated writing from prose |
 | `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | Create, evaluate and improve skills |
 | `mcp-builder` | anthropics/skills | Apache-2.0 | Guide for building MCP servers |
+| `frontend-design` | anthropics/skills | Apache-2.0 | Distinctive, polished web pages and UI instead of generic-looking ones |
+| `canvas-design` | anthropics/skills | Apache-2.0 (fonts: OFL) | Posters, art prints and visual compositions as PNG/PDF |
+| `algorithmic-art` | anthropics/skills | Apache-2.0 | Generative art with p5.js: flow fields, particles, patterns |
+| `theme-factory` | anthropics/skills | Apache-2.0 | Ready-made colour + font themes to apply to pages, slides and docs |
 
 ## Custom skills and agents
 
@@ -148,7 +152,18 @@ scripts/
 | `oa-finance` | skill | Budget vs actual, forecasts, draft budgets, cost allocation by share, quote comparison |
 | `oa-work-orders` | skill | CSV register of repairs and apartment changes with overview, overdue and stale reports |
 
+**Design, images and websites:**
+
+| Name | Kind | What it does |
+|---|---|---|
+| `sketch` | skill | Hand-drawn style wireframes, flowcharts and doodles from a small JSON scene, as SVG, PNG or an editable Excalidraw file |
+| `image-studio` | skill | Visually pleasing images: picks the route (AI model, SVG, canvas/generative art), prompts, reviews, then crops and compresses for the web. AI generation needs `OPENAI_API_KEY` or `GEMINI_API_KEY` |
+| `wordpress-site` | skill | Safe edits to a live WordPress site over the REST API: dry run, automatic backup, restore, media upload |
+| `website-refresh` | workflow | Sketch, images and content, then a reviewed change on a WordPress page. See [workflows/website-refresh](workflows/website-refresh/README.md) |
+
 **Listed but not vendored:** Anthropic's `docx`, `pdf`, `pptx` and `xlsx` are proprietary ("all rights reserved"), so this repo can't redistribute them. They are recorded in `skills/manifest.json` with `"vendor": false`. Install them yourself with `npx skills add anthropics/skills --skill <name>`.
+
+The official [WordPress agent skills](https://github.com/WordPress/agent-skills) (`wp-wpcli-and-ops`, `wp-block-themes`, `wp-patterns`, `wp-block-development`, `wp-plugin-development`, `wp-rest-api`, `wp-performance`, `wp-playground`, `wp-env`, `wordpress-router`) are GPL-2.0-or-later, so they are listed in the manifest with `"vendor": false` too. Install the ones you need with `npx skills add WordPress/agent-skills --skill <name>`.
 
 **Note on `code-review`:** in the plugin it is namespaced as `awf:code-review`, so it doesn't clash with Claude Code's built-in `/code-review`.
 
