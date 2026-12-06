@@ -9,7 +9,7 @@
       "name": "awf",
       "displayName": "Agentic Work Flows",
       "source": "./plugin",
-      "description": "Vendored third-party skills (grill-me, caveman, humanizer, ...) plus custom skills and agents.",
+      "description": "Vendored third-party skills (grill-me, caveman, humanizer, ...) plus custom skills, agents and MCP servers.",
       "license": "MIT (repo); vendored skills keep their upstream licenses"
     }
   ]

@@ -19,3 +19,17 @@ jobs:
         run: |
           python3 scripts/link.py
           test -z "$(git -c core.fileMode=false status --porcelain .claude-plugin plugin)"
+
+  mcp-servers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Test each MCP server
+        run: |
+          for d in mcp-servers/*/; do
+            [ -f "$d/pyproject.toml" ] || continue
+            echo "::group::$d"
+            (cd "$d" && uv run --frozen pytest -q)
+            echo "::endgroup::"
+          done

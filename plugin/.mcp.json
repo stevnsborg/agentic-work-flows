@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "pyabf": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--frozen",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}/mcp-servers/pyabf",
+        "pyabf-mcp"
+      ]
+    }
+  }
+}

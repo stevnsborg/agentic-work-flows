@@ -4,6 +4,7 @@
 - every skill folder (third-party and custom) has a SKILL.md with `name` and `description` frontmatter
 - every custom agent has `name` and `description` frontmatter
 - every vendored skill in the manifest exists on disk and its source is in the lock file
+- every MCP server folder has an mcp.json mapping server names to a command, and a uv.lock
 """
 
 import json
@@ -34,6 +35,31 @@ def check_frontmatter(path, required=("name", "description")):
             errors.append(f"{rel}: frontmatter missing '{k}'")
 
 
+def check_mcp_servers():
+    base = ROOT / "mcp-servers"
+    if not base.is_dir():
+        return
+    for d in sorted(p for p in base.iterdir() if p.is_dir()):
+        rel = d.relative_to(ROOT)
+        cfg = d / "mcp.json"
+        if not cfg.is_file():
+            errors.append(f"{rel}: missing mcp.json")
+            continue
+        try:
+            entry = json.loads(cfg.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            errors.append(f"{rel}/mcp.json: invalid JSON: {e}")
+            continue
+        if not isinstance(entry, dict) or not entry:
+            errors.append(f"{rel}/mcp.json: must be an object of server name -> config")
+            continue
+        for name, conf in entry.items():
+            if not isinstance(conf, dict) or not isinstance(conf.get("command"), str):
+                errors.append(f"{rel}/mcp.json: server '{name}' needs a string 'command'")
+        if (d / "pyproject.toml").is_file() and not (d / "uv.lock").is_file():
+            errors.append(f"{rel}: missing uv.lock (run `uv lock` there)")
+
+
 def main():
     manifest = json.loads((ROOT / "skills" / "manifest.json").read_text())
     lock_path = ROOT / "skills" / "skills.lock.json"
@@ -60,6 +86,8 @@ def main():
 
     for f in (ROOT / "agents").glob("*.md"):
         check_frontmatter(f)
+
+    check_mcp_servers()
 
     if errors:
         print("\n".join(errors))
