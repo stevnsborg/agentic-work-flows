@@ -81,6 +81,11 @@ class Site:
                 return self.call(method, route, data, params, body, headers)
             hint = {401: "check WP_USER / WP_APP_PASSWORD (Application Password, not the login password)",
                     403: "the user lacks the capability, or a security plugin/firewall blocks the REST API"}.get(e.code, "")
+            if e.code == 401 and "rest_not_logged_in" in text:
+                hint = ("WordPress received no login at all (a wrong password gives 'incorrect_password'). The web "
+                        "server is probably stripping the Authorization header: on Apache/LiteSpeed add "
+                        "'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]' near the top of .htaccess, "
+                        "or a security plugin/firewall is blocking REST logins.")
             sys.exit(f"error: {method} {route} -> HTTP {e.code}. {hint}\n{text[:1500]}")
         except urllib.error.URLError as e:
             sys.exit(f"error: cannot reach {url}: {e.reason}")
