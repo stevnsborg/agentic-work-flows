@@ -22,6 +22,8 @@ registers/
   work-orders.csv       # see oa-work-orders
 finance/
   budget-<year>.csv     # see oa-finance
+  books/                # pyabf-books folder: chart, rules, transactions, journal (see abf-bookkeeping)
+  statements/           # original bank exports, kept 5 years
 notes/                  # raw meeting notes and finished minutes, YYYY-MM-DD-<topic>.md
 inbox/                  # drop zone for files the user hands over (PDFs, quotes, reports)
 outbox/                 # drafts that aren't in Gmail/Drive yet

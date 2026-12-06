@@ -146,6 +146,7 @@ scripts/
 | `oa-minutes` | skill | Live notes, minutes, decisions and action items, summaries |
 | `oa-documents` | skill | Notices of general meeting, agendas, proposals, annual report, approval letters |
 | `oa-finance` | skill | Budget vs actual, forecasts, draft budgets, cost allocation by share, quote comparison |
+| `abf-bookkeeping` | skill | Bookkeeping for an andelsboligforening with pyABF: bank imports without duplicates, monthly and annual reports, key figures, tax, health check, Danish rules |
 | `oa-work-orders` | skill | CSV register of repairs and apartment changes with overview, overdue and stale reports |
 
 **Listed but not vendored:** Anthropic's `docx`, `pdf`, `pptx` and `xlsx` are proprietary ("all rights reserved"), so this repo can't redistribute them. They are recorded in `skills/manifest.json` with `"vendor": false`. Install them yourself with `npx skills add anthropics/skills --skill <name>`.

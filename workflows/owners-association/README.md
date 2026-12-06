@@ -15,6 +15,7 @@
 | skill | `oa-minutes` | Live notes, minutes, decision and action extraction, summaries |
 | skill | `oa-documents` | Notices of meeting, agendas, proposals, annual report, approval letters |
 | skill | `oa-finance` | Budget vs actual, forecasts, draft budgets, cost allocation, quote comparison (`scripts/oa_finance.py`) |
+| skill | `abf-bookkeeping` | Bookkeeping with pyABF's `pyabf-books`: bank imports without duplicates, posting, monthly and annual reports, key figures, tax, health check, Danish rules |
 | skill | `oa-work-orders` | CSV register for repairs and apartment changes, overview/overdue/stale reports (`scripts/work_orders.py`) |
 | skill | `humanizer` | Final polish on any prose that goes to people |
 | optional | `docx`, `pdf`, `xlsx` (Anthropic, install separately), Claude Docs | Final file formats |
@@ -49,6 +50,8 @@ Start `claude` in the workspace. The agent reads `CLAUDE.md`, `TASKS.md` and the
 - "Take notes, board meeting starting now." … "Meeting's over, write the minutes."
 - "Prepare the notice for the general meeting on 22 April."
 - "Here's the Q3 statement from the administrator (inbox/q3.pdf). How are we doing against budget?"
+- "Import the March bank statement (inbox/kontoudtog-marts.xlsx) and give me the monthly report."
+- "Prepare the year-end for the auditor. Which key figures are still missing?"
 - "What's outstanding on work orders? Draft chasers for anything stale."
 - "What alterations has unit 3B done? They're selling."
 

@@ -5,6 +5,12 @@ description: Budget, accounts and cost analysis for an owners' association (ejer
 
 # Association finance
 
+For keeping the books (importing bank statements, categorising and posting transactions, the
+monthly report and the annual report with key figures and tax), and for anything specific to an
+andelsboligforening (andelsværdi, nøgleoplysninger), use `abf-bookkeeping`. If the association keeps
+its books with `pyabf-books`, take actuals from its monthly report rather than retyping them into
+`budget-<year>.csv`.
+
 You support the treasurer and the board. You prepare figures and explain them. You don't approve payments, and the administrator's and auditor's figures override yours.
 
 ## Sources, in order of authority

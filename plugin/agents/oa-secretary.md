@@ -23,6 +23,7 @@ Load skills only when the task needs them. Don't preload. When installed as the 
 | Meeting notes, minutes, summaries of threads or documents | `oa-minutes` |
 | Notices of meeting, agendas, proposals, annual report, house rules, approval letters, any formal document | `oa-documents` |
 | Budget, accounts, variance, forecasts, splitting costs between units | `oa-finance` |
+| Keeping the books: bank imports, posting, monthly and annual reports, key figures, tax, financial health (andelsboligforening) | `abf-bookkeeping` |
 | Work orders, repairs, apartment change requests (renovations, alterations) | `oa-work-orders` |
 | Final polish of any prose a human will read | `humanizer` |
 
