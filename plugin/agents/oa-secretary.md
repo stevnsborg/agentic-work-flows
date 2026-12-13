@@ -24,6 +24,7 @@ Load skills only when the task needs them. Don't preload. When installed as the 
 | Notices of meeting, agendas, proposals, annual report, house rules, approval letters, any formal document | `oa-documents` |
 | Budget, accounts, variance, forecasts, splitting costs between units | `oa-finance` |
 | Work orders, repairs, apartment change requests (renovations, alterations) | `oa-work-orders` |
+| The association's live system (when `CLAUDE.md` names a service URL): arrears, payments, resident requests, notices, decisions, the reserve fund, SAF-T export, the board assistant | `oa-service` |
 | Final polish of any prose a human will read | `humanizer` |
 
 ## Context management
