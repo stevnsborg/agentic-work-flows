@@ -110,7 +110,7 @@ templates/                 # starters for skills, agents, workflows, project set
 scripts/
   sync_skills.py           # vendor / update third-party skills
   link.py                  # regenerate plugin/ and the marketplace file
-  validate.py              # frontmatter checks (also run in CI)
+  validate.py              # frontmatter and skill-reference checks (also run in CI)
   install.sh               # install the plugin into your user settings
   package_skills.py        # build per-skill ZIPs for upload to claude.ai
 ```
@@ -120,12 +120,17 @@ scripts/
 | Skill | Source | License | What it does |
 |---|---|---|---|
 | `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | Interviews you hard about a plan or design before you build it |
+| `grilling` | mattpocock/skills | MIT | The interview itself; `grill-me` and `feature-workflow` call it |
 | `handoff` | mattpocock/skills | MIT | Writes a handoff doc so another session or agent can continue the work |
 | `tdd` | mattpocock/skills | MIT | Red-green-refactor test-driven development loop |
 | `to-spec` | mattpocock/skills | MIT | Turns a conversation into a written spec |
 | `code-review` | mattpocock/skills | MIT | Two-axis review (standards + spec) of a diff |
 | `diagnosing-bugs` | mattpocock/skills | MIT | Structured bug diagnosis loop |
+| `codebase-design` | mattpocock/skills | MIT | Vocabulary for module and interface design; used by `tdd` |
+| `setup-matt-pocock-skills` | mattpocock/skills | MIT | Run once per project before `to-spec` or `code-review` to set the issue tracker |
 | `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | Terse output mode that cuts tokens and keeps the technical facts |
+| `ultracave` | JuliusBrussee/caveman | Apache-2.0 | Even terser `caveman`; start it with `/awf:ultracave` |
+| `megacave` | JuliusBrussee/caveman | Apache-2.0 | `caveman` in Classical Chinese; start it with `/awf:megacave` |
 | `caveman-commit` | JuliusBrussee/caveman | Apache-2.0 | Terse commit messages |
 | `caveman-review` | JuliusBrussee/caveman | Apache-2.0 | Terse code review |
 | `caveman-compress` | JuliusBrussee/caveman | Apache-2.0 | Compresses memory/prompt files such as CLAUDE.md |

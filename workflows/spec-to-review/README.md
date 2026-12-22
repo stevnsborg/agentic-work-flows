@@ -9,7 +9,7 @@
 | Kind  | Name | Role in this workflow |
 |-------|------|-----------------------|
 | skill | feature-workflow | Orchestrates the steps below |
-| skill | grill-me | Pressure-test the idea before planning |
+| skill | grilling | Pressure-test the idea before planning |
 | agent | spec-planner | Explore the code and produce the plan |
 | skill | tdd | Implement in red-green-refactor steps |
 | agent | code-reviewer | Review the diff for defects |
@@ -17,7 +17,7 @@
 
 ## Steps
 
-1. Clarify scope with `grill-me`.
+1. Clarify scope with `grilling`.
 2. Plan with `spec-planner`; the user approves.
 3. Implement with `tdd`.
 4. Review with `code-reviewer`; fix blockers.

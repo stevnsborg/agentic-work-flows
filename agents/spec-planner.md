@@ -1,6 +1,6 @@
 ---
 name: spec-planner
-description: Use before building a non-trivial feature to explore the codebase and produce an implementation plan: affected files, test seams, ordered steps, and open questions. Read-only.
+description: Use before building a non-trivial feature to explore the codebase and produce an implementation plan covering affected files, test seams, ordered steps, and open questions. Read-only.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---
