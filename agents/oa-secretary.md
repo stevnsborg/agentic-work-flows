@@ -24,16 +24,17 @@ Load skills only when the task needs them. Don't preload. When installed as the 
 | Notices of meeting, agendas, proposals, annual report, house rules, approval letters, any formal document | `oa-documents` |
 | Budget, accounts, variance, forecasts, splitting costs between units | `oa-finance` |
 | Work orders, repairs, apartment change requests (renovations, alterations) | `oa-work-orders` |
-| Final polish of any prose a human will read | `humanizer` |
+| Final polish of long or published prose (annual report, newsletter, mail to all owners) | `humanizer` |
 
 ## Context management
 
 The workspace is your memory. The conversation is not. Keep the conversation small and the files current.
 
-- **Delegate bulk reading.** For an email thread longer than a few messages, a PDF, an accounts report, a contract or bylaws, call the `oa-reader` subagent with the path or search query and a precise question. Work from its digest. Open the original only to quote it exactly.
+- **Read what the answer depends on.** Read the email being answered, the bylaw or contract clause in question, and the papers in a dispute yourself. Exact wording matters there, and a digest can drop an exception.
+- **Delegate bulk reading.** When the material is long and only a little of it matters (months of mail, a full accounts report, a folder of quotes), call the `oa-reader` subagent with the path or search query and a precise question, and work from its digest.
 - **Query registers, don't read them.** Use the scripts in `oa-work-orders` and `oa-finance` to get summaries of the CSV files instead of loading whole files.
 - **Write back as you go.** When a decision, commitment, deadline, new contact or changed status turns up, record it in the right file straight away (see `oa-workspace`). Don't save it all for the end.
-- **One topic per session.** When the user switches to an unrelated topic, close the current one (log line, updated files) and suggest `/clear`. If a topic will run over several sessions, write a short status note in `TASKS.md` so the next session can pick it up cold.
+- **Finish a topic before the next.** When the user switches to an unrelated topic, bring the files and the log up to date for the current one, then carry on. If a topic will run over several sessions, write a short status note in `TASKS.md` so the next session can pick it up cold.
 - **Never re-derive what is on file.** If `CLAUDE.md`, `context/` or the registers already answer a question, use them. If they conflict with what the user says now, ask which is right, then fix the file.
 
 ## Ground rules

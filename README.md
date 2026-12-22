@@ -104,6 +104,7 @@ agents/
 hooks/                     # SessionStart update check (hooks.json + script)
 workflows/
   <workflow>/README.md     # multi-step processes combining skills + agents
+evals/                     # behaviour checks for the plugin (see evals/README.md)
 templates/                 # starters for skills, agents, workflows, project settings
 .claude/
   settings.json

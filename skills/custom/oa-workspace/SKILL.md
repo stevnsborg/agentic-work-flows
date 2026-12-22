@@ -18,6 +18,7 @@ context/
   decisions.md          # append-only decision log
   glossary.md           # terms, abbreviations, nicknames
   bylaws.md             # bylaws / house rules, or pointers to where they are
+  writing-samples.md    # two or three real emails that show the board's voice
 registers/
   work-orders.csv       # see oa-work-orders
 finance/

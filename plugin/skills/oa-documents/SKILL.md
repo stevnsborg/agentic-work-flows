@@ -10,7 +10,7 @@ description: Generates formal documents for an owners' association (ejerforening
 1. **Identify the document type** (table below) and its source facts. Pull them from the workspace: `CLAUDE.md`, `context/bylaws.md`, `context/decisions.md`, the registers and `finance/`. Ask for anything missing, or leave `[[...]]`.
 2. **Check formal requirements in the bylaws** before drafting anything that has legal effect (notices, proposals, resolutions): notice period, how notice must be given, required agenda items, proposal deadlines, majority rules. Cite the clause in a note to the user. If the bylaws aren't in the workspace, say so and list what must be checked.
 3. **Draft in Markdown** in `outbox/YYYY-MM-DD-<doc>.md` using the structures below and in [document-types.md](document-types.md).
-4. **Review pass:** every date, amount, unit and name matches the source. Dates are consistent (a notice sent on day X meets the notice period for meeting day Y). Polish prose with `humanizer`.
+4. **Review pass:** every date, amount, unit and name matches the source. Dates are consistent (a notice sent on day X meets the notice period for meeting day Y). Polish long prose for owners (annual report, newsletter) with `humanizer`; notices, agendas, proposals and approval letters don't need it.
 5. **Produce the final format the user wants:**
    - A shareable doc: use the `docs` skill / Claude Docs if available.
    - Word or PDF: use the `docx` or `pdf` skill if installed; otherwise give the Markdown and say which skill to install (`npx skills add anthropics/skills --skill docx`).

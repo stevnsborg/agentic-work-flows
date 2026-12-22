@@ -16,7 +16,7 @@
 | skill | `oa-documents` | Notices of meeting, agendas, proposals, annual report, approval letters |
 | skill | `oa-finance` | Budget vs actual, forecasts, draft budgets, cost allocation, quote comparison (`scripts/oa_finance.py`) |
 | skill | `oa-work-orders` | CSV register for repairs and apartment changes, overview/overdue/stale reports (`scripts/work_orders.py`) |
-| skill | `humanizer` | Final polish on any prose that goes to people |
+| skill | `humanizer` | Final polish on long or published prose |
 | optional | `docx`, `pdf`, `xlsx` (Anthropic, install separately), Claude Docs | Final file formats |
 | connectors | Gmail, Google Drive, Google Calendar | Read mail, create drafts, file documents, meeting dates |
 
@@ -61,11 +61,12 @@ Start `claude` in the workspace. The agent reads `CLAUDE.md`, `TASKS.md` and the
 | Skills | How to do each kind of job | Only when that job comes up |
 | `context/*.md` | People, units, decisions, glossary, bylaws summary | When a task needs them |
 | `registers/`, `finance/` CSVs | Work orders, budget | Through scripts that return summaries, never read whole |
-| Originals (mail, PDFs, accounts) | Source material | Digested by `oa-reader` in its own context, which returns ~300 words with sources |
+| Originals (mail, PDFs, accounts) | Source material | Read directly when exact wording matters; bulk material is digested by `oa-reader`, which returns ~300 words with sources |
 
 Habits that keep it working:
 - **Write back immediately.** Decisions → `decisions.md`, follow-ups → `TASKS.md`, statuses → register. The next session only knows what's on file.
-- **One topic per session.** Finish, let the agent log it, then `/clear` before the next topic. Use `/compact` if a long task fills up.
+- **Switch topics freely.** The agent logs one topic before it starts the next. Use `/clear` when you want a clean start; nothing on file is lost.
+- **Give it your voice.** Paste two or three emails you were happy with into `context/writing-samples.md`.
 - **Long multi-session jobs** (general meeting prep, budget): keep a "where we left off" line on the task in `TASKS.md`, or use `/handoff`.
 - **Monthly tidy:** "tidy the workspace" (prunes old tasks, checks `CLAUDE.md` length, lists unfiled inbox files, runs the work-order overview).
 

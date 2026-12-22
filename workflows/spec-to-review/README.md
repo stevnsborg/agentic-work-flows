@@ -11,7 +11,7 @@
 | skill | feature-workflow | Orchestrates the steps below |
 | skill | grilling | Pressure-test the idea before planning |
 | agent | spec-planner | Explore the code and produce the plan |
-| skill | tdd | Implement in red-green-refactor steps |
+| skill | tdd | Implement test-first, one slice at a time |
 | agent | code-reviewer | Review the diff for defects |
 | skill | pre-pr-check | Final checklist before the PR |
 
@@ -20,7 +20,7 @@
 1. Clarify scope with `grilling`.
 2. Plan with `spec-planner`; the user approves.
 3. Implement with `tdd`.
-4. Review with `code-reviewer`; fix blockers.
+4. Review with `code-reviewer`; fix blockers and refactor.
 5. Run `pre-pr-check`.
 
 ## Inputs / outputs
