@@ -25,8 +25,11 @@ The table shows what each is good for. It is a guide, not a checklist.
 | Finding papers across disciplines, comparing methods and results | SciSpace |
 | Exact passages from published journal articles | Wiley Scholar Gateway |
 | Preprints, especially CS, maths and physics | alphaXiv |
+| Biomedical and life-science literature (including fermentation, biocatalysis and toxicology), with open full text from PubMed Central | PubMed |
 | Citation trails from a key paper, biomedical literature | Firecrawl research tools |
 | Everything else: official sites, news, documentation, companies, law | Firecrawl or web search |
+
+PubMed indexes biomedical and life sciences only. Use it when a sub-question touches those fields, and don't read an empty result as proof that nothing exists in chemistry, engineering or economics. Query it with a few key terms in PubMed syntax, not a sentence. Credit PubMed and give the DOI for every article you use from it.
 
 Some connectors have usage limits (Wiley and Consensus among them). Check the allowance where a tool reports it, and keep their calls inside it. If a source is missing or runs out, say so in the report.
 
