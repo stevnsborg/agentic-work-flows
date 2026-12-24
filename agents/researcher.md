@@ -1,7 +1,7 @@
 ---
 name: researcher
 description: Web research worker for the research skill. Investigates one question, or checks claims against their sources, and returns a short sourced digest. Use only when that skill calls for it.
-tools: WebSearch, WebFetch, mcp__Firecrawl__firecrawl_search, mcp__Firecrawl__firecrawl_scrape, mcp__claude_ai_Firecrawl__firecrawl_search, mcp__claude_ai_Firecrawl__firecrawl_scrape, mcp__alphaXiv__discover_papers, mcp__alphaXiv__get_paper_content, mcp__claude_ai_alphaXiv__discover_papers, mcp__claude_ai_alphaXiv__get_paper_content
+tools: WebSearch, WebFetch, mcp__Firecrawl__firecrawl_search, mcp__Firecrawl__firecrawl_scrape, mcp__claude_ai_Firecrawl__firecrawl_search, mcp__claude_ai_Firecrawl__firecrawl_scrape, mcp__alphaXiv__discover_papers, mcp__alphaXiv__get_paper_content, mcp__claude_ai_alphaXiv__discover_papers, mcp__claude_ai_alphaXiv__get_paper_content, mcp__SciSpace__search, mcp__SciSpace__fetch, mcp__claude_ai_SciSpace__search, mcp__claude_ai_SciSpace__fetch
 model: inherit
 ---
 
