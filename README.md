@@ -140,6 +140,13 @@ scripts/
 
 ## Custom skills and agents
 
+**Research** (see [workflows/research](workflows/research/README.md)):
+
+| Name | Kind | What it does |
+|---|---|---|
+| `research` | skill | `/awf:research <topic>`: plan and cost estimate for your approval, then an evaluated, sourced report |
+| `researcher` | agent | Web research worker that the skill runs in parallel |
+
 **Owners' association assistant** (see [workflows/owners-association](workflows/owners-association/README.md) for setup and daily use):
 
 | Name | Kind | What it does |

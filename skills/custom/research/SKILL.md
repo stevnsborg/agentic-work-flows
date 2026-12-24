@@ -1,0 +1,70 @@
+---
+name: research
+description: Exhaustive research on a topic with an approved plan, a cost and effort estimate, source evaluation and a verified report. Start it with /research.
+argument-hint: "<topic or question>"
+disable-model-invocation: true
+---
+
+# Research
+
+Plan, get approval, search widely, weigh the evidence, report. **No research starts before the user approves the plan.**
+
+## 1. Frame
+
+Work out the question, what the user will use the answer for, and the report that serves that use. Note scope (period, region, languages, exclusions). If a gap would change the plan, ask up to three questions in one go. You may run up to three quick searches to learn the terrain.
+
+## 2. Plan and estimate
+
+Show this, then stop and wait:
+
+- **Question and purpose**
+- **Sub-questions:** each with where to look (primary sources first) and which search tools or connectors to use
+- **Out of scope**
+- **Report:** outline, length and format, shaped by the purpose (decision memo, comparison table, literature review, how-to)
+- **Estimate:** researchers, searches, sources to read, tokens, wall-clock time, and any paid tool calls
+- **Cheaper option:** what a lighter run would drop
+
+Estimate from this table, adjusted to the topic. These figures are rough starting points, so give ranges.
+
+| Depth | Researchers | Searches | Sources read | Total tokens | Time |
+|---|---|---|---|---|---|
+| Focused | 2-3 | 15-30 | 10-25 | 0.3-1M | 5-10 min |
+| Standard | 4-6 | 40-80 | 30-60 | 1-3M | 10-25 min |
+| Exhaustive | 7-12 | 80-200 | 60-150 | 3-8M | 25-60 min |
+
+Default to Exhaustive; suggest less when the question doesn't need it. Name a price in money only if you have checked current prices.
+
+End with: "Approve, change, or go cheaper?" Only a clear yes to this plan counts.
+
+## 3. Search
+
+Give each sub-question to its own `researcher` agent, in parallel. Pass the question, the purpose, the scope and a search budget. Never put private details (names, emails, internal project facts) in a search unless the user approved that.
+
+Without subagents, do the searches yourself, one sub-question at a time, keeping short notes per source.
+
+## 4. Evaluate
+
+- Judge each source: primary or secondary, who published it and why, date, and whether others only repeat it.
+- A key claim needs two independent sources or one authoritative primary source. Otherwise mark it unconfirmed.
+- Search for evidence against the leading answer.
+- Where sources disagree, show both and say which is stronger and why.
+- Send new researchers after gaps. Stop when two rounds of searching add nothing that changes the answer.
+
+If the work will exceed the approved estimate by more than a quarter, stop and ask.
+
+## 5. Verify
+
+Have a fresh `researcher` agent open the sources behind the claims the conclusion rests on and check that they say what you say they say. Fix or drop what fails.
+
+## 6. Report
+
+Save to `research/<YYYY-MM-DD>-<slug>.md`, following the approved outline:
+
+- **Answer first:** the conclusion or recommendation, with confidence (high, medium, low) and why
+- **Findings:** per sub-question, each claim linked to its source
+- **Disagreements and gaps**
+- **Method:** what was searched, what was left out
+- **Effort:** estimate against actual (researchers, searches, sources, tokens if reported, time)
+- **Sources:** title, link, date
+
+In the chat, give the answer in a few lines and point to the file.
