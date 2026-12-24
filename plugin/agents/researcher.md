@@ -26,9 +26,9 @@ Use the ones the caller names, when you have them.
 
 ## Output format
 
-Under about 600 words.
+Under about 600 words, not counting quotes. When checking claims, give each a verdict (supported, partly, not supported) with the quote.
 
 - **Answer:** 1-5 sentences with confidence.
-- **Findings:** claim, link, date, primary or secondary. Quote where wording matters.
+- **Findings:** claim, link, date, primary or secondary, and the supporting quote or figure with where it is in the source.
 - **Conflicts and gaps**
 - **Searches run and sources read:** counts.

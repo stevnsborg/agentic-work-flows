@@ -17,7 +17,7 @@
 2. Show the plan and estimate; **wait for approval**.
 3. Search with parallel `researcher` agents.
 4. Evaluate, fill gaps.
-5. Verify the key claims.
+5. Verify every claim; cut what has no support.
 6. Write `research/<date>-<slug>.md`.
 7. Suggest a printable PDF or Word report.
 

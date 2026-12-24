@@ -72,16 +72,24 @@ You may add or drop a tool as findings come in; note why in the report. Ask firs
 
 If the work will exceed the approved estimate by more than a quarter, stop and ask.
 
-## 5. Verify
+## 5. Verify every claim
 
-Have a fresh `researcher` agent open the sources behind the claims the conclusion rests on and check that they say what you say they say. Fix or drop what fails.
+**Nothing goes in the report without support.** List every claim and finding, not only the ones the conclusion rests on. Each gets one of:
+
+- **Sourced:** a link, plus the quote or figure that supports it and where in the source it is
+- **Derived:** your own inference or calculation, with the reasoning or arithmetic and the sourced claims it builds on
+- **Unconfirmed:** weak or single-source support, labelled as such, with what would settle it. The conclusion must not rest on it.
+
+Anything that fits none of these is cut. Have fresh `researcher` agents, splitting the list between them, open the sources and check that each says what you say it says. Fix or drop what fails. Count this work in the estimate.
 
 ## 6. Report
 
 Save to `research/<YYYY-MM-DD>-<slug>.md`, following the approved outline:
 
 - **Answer first:** the conclusion or recommendation, with confidence (high, medium, low) and why
-- **Findings:** per sub-question, each claim linked to its source
+- **Findings:** per sub-question, each claim numbered, marked sourced, derived or unconfirmed, and tied to its evidence
+- **Justification:** why the conclusion follows from the findings, the strongest case against it, and why that case doesn't win (or what it leaves open)
+- **Evidence table:** claim number, supporting quote or figure, source and location, verification result
 - **Disagreements and gaps**
 - **Method:** what was searched, what was left out
 - **Effort:** estimate against actual (researchers, searches, sources, tokens if reported, time)
@@ -89,4 +97,4 @@ Save to `research/<YYYY-MM-DD>-<slug>.md`, following the approved outline:
 
 In the chat, give the answer in a few lines and point to the file.
 
-**Always end by suggesting a printable report of the findings,** and ask whether they want PDF or Word. If yes, build it from the saved report with the `pdf` or `docx` skill: title page, the same sections, readable tables and page numbers, and source links written out so they survive printing. If that skill isn't installed, say how to get it (`npx skills add anthropics/skills --skill pdf`) and offer a print-ready HTML file instead. Create the file; leave the actual printing to the user.
+**Always end by suggesting a printable report of the findings,** and ask whether they want PDF or Word. If yes, build it from the saved report with the `pdf` or `docx` skill: title page, the same sections including the full evidence table, readable tables and page numbers, and source links written out so they survive printing. If that skill isn't installed, say how to get it (`npx skills add anthropics/skills --skill pdf`) and offer a print-ready HTML file instead. Create the file; leave the actual printing to the user.
