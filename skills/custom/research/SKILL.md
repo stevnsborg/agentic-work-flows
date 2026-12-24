@@ -110,6 +110,7 @@ Include this in every report by default, also for a quick or test run that skipp
 
 - **Screening counts:** results returned, unique sources after removing duplicates, seen by title only, abstract read, full text read, cited. Count from the search log; mark any figure you had to estimate.
 - **Query log:** every query, word for word, with its tool, result count and failures
+- **Sources not searched:** every relevant source or connector that was available and left unused, and why. Check the table under Sources.
 - **Selection criteria:** the tests a candidate had to pass, and any score or weighting. State them before searching and put them in the plan. If the choice was judgment with no formula, say so.
 - **Candidate table:** each serious candidate against each criterion, including those dropped and why
 - **Why these won:** what set the selected cases apart from the closest ones left out
