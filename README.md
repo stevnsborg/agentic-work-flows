@@ -146,6 +146,7 @@ scripts/
 |---|---|---|
 | `research` | skill | `/awf:research <topic>`: plan and cost estimate for your approval, then an evaluated, sourced report |
 | `researcher` | agent | Web research worker that the skill runs in parallel |
+| `dev-tox-review` | skill | `/awf:dev-tox-review <chemical>`: recall-first review of toxicological and androgenic effects in early human development, with exhaustive name expansion, tiered searching, citation chasing and a DOI list of unconfirmed candidates (see [workflows/dev-tox-review](workflows/dev-tox-review/README.md)) |
 
 **Owners' association assistant** (see [workflows/owners-association](workflows/owners-association/README.md) for setup and daily use):
 
