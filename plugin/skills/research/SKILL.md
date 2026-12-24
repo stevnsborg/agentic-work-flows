@@ -30,6 +30,10 @@ The table shows what each is good for. It is a guide, not a checklist.
 
 Some connectors have usage limits (Wiley and Consensus among them). Check the allowance where a tool reports it, and keep their calls inside it. If a source is missing or runs out, say so in the report.
 
+## Trusted sources
+
+Read [trusted-sources.md](trusted-sources.md) before planning. It sets the trust tiers, preferred and rejected sources, and the user's own additions. Add sources the user names for this task.
+
 ## 2. Plan and estimate
 
 Show this, then stop and wait:
@@ -37,6 +41,7 @@ Show this, then stop and wait:
 - **Question and purpose**
 - **Sub-questions:** each with where to look (primary sources first)
 - **Tools:** the ones you picked, one line each on why, and any notable one you are leaving out
+- **Trusted sources:** the ones you expect to rest on for this topic, so the user can add or reject some
 - **Out of scope**
 - **Report:** outline, length and format, shaped by the purpose (decision memo, comparison table, literature review, how-to)
 - **Estimate:** researchers, searches, sources to read, tokens, wall-clock time, and any paid or limited tool calls per connector
@@ -56,14 +61,14 @@ End with: "Approve, change, or go cheaper?" Only a clear yes to this plan counts
 
 ## 3. Search
 
-Give each sub-question to its own `researcher` agent, in parallel. Pass the question, the purpose, the scope, the sources to use and a search budget. Never put private details (names, emails, internal project facts) in a search unless the user approved that.
+Give each sub-question to its own `researcher` agent, in parallel. Pass the question, the purpose, the scope, the sources to use, the trust rules that apply and a search budget. Never put private details (names, emails, internal project facts) in a search unless the user approved that.
 
 Without subagents, do the searches yourself, one sub-question at a time, keeping short notes per source.
 
 ## 4. Evaluate
 
 - Judge each source: primary or secondary, who published it and why, date, and whether others only repeat it.
-- A key claim needs two independent sources or one authoritative primary source. Otherwise mark it unconfirmed.
+- A key claim needs two independent reliable (tier 2) sources or one authoritative (tier 1) source. Otherwise mark it unconfirmed.
 - Search for evidence against the leading answer.
 - Where sources disagree, show both and say which is stronger and why.
 - Send new researchers after gaps. Stop when two rounds of searching add nothing that changes the answer.
@@ -93,7 +98,7 @@ Save to `research/<YYYY-MM-DD>-<slug>.md`, following the approved outline:
 - **Disagreements and gaps**
 - **Method:** what was searched, what was left out
 - **Effort:** estimate against actual (researchers, searches, sources, tokens if reported, time)
-- **Sources:** title, link, date
+- **Sources:** title, link, date, trust tier
 
 In the chat, give the answer in a few lines and point to the file.
 
