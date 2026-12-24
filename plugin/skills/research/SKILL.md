@@ -13,15 +13,30 @@ Plan, get approval, search widely, weigh the evidence, report. **No research sta
 
 Work out the question, what the user will use the answer for, and the report that serves that use. Note scope (period, region, languages, exclusions). If a gap would change the plan, ask up to three questions in one go. You may run up to three quick searches to learn the terrain.
 
+## Sources
+
+Use what is connected, chosen by sub-question. Don't query every source for everything.
+
+| Need | Use |
+|---|---|
+| What studies conclude, clinical or social-science evidence | Consensus |
+| Finding papers across disciplines, comparing methods and results | SciSpace |
+| Exact passages from published journal articles | Wiley Scholar Gateway |
+| Preprints, especially CS, maths and physics | alphaXiv |
+| Citation trails from a key paper, biomedical literature | Firecrawl research tools |
+| Everything else: official sites, news, documentation, companies, law | Firecrawl or web search |
+
+Some connectors have usage limits (Wiley and Consensus among them). Check the allowance where a tool reports it, and keep their calls inside it. If a source is missing or runs out, say so in the report.
+
 ## 2. Plan and estimate
 
 Show this, then stop and wait:
 
 - **Question and purpose**
-- **Sub-questions:** each with where to look (primary sources first) and which search tools or connectors to use
+- **Sub-questions:** each with where to look (primary sources first) and which of the sources above
 - **Out of scope**
 - **Report:** outline, length and format, shaped by the purpose (decision memo, comparison table, literature review, how-to)
-- **Estimate:** researchers, searches, sources to read, tokens, wall-clock time, and any paid tool calls
+- **Estimate:** researchers, searches, sources to read, tokens, wall-clock time, and any paid or limited tool calls per connector
 - **Cheaper option:** what a lighter run would drop
 
 Estimate from this table, adjusted to the topic. These figures are rough starting points, so give ranges.
@@ -38,7 +53,7 @@ End with: "Approve, change, or go cheaper?" Only a clear yes to this plan counts
 
 ## 3. Search
 
-Give each sub-question to its own `researcher` agent, in parallel. Pass the question, the purpose, the scope and a search budget. Never put private details (names, emails, internal project facts) in a search unless the user approved that.
+Give each sub-question to its own `researcher` agent, in parallel. Pass the question, the purpose, the scope, the sources to use and a search budget. Never put private details (names, emails, internal project facts) in a search unless the user approved that.
 
 Without subagents, do the searches yourself, one sub-question at a time, keeping short notes per source.
 
