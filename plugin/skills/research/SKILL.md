@@ -15,7 +15,9 @@ Work out the question, what the user will use the answer for, and the report tha
 
 ## Sources
 
-Use what is connected, chosen by sub-question. Don't query every source for everything.
+Choose the tools yourself, but decide first whether each is needed. Start from web search. Add a connector only when it can give a sub-question something web search can't, such as peer-reviewed evidence or full-text passages. A topic with no scholarly angle needs none of the academic ones.
+
+The table shows what each is good for. It is a guide, not a checklist.
 
 | Need | Use |
 |---|---|
@@ -33,7 +35,8 @@ Some connectors have usage limits (Wiley and Consensus among them). Check the al
 Show this, then stop and wait:
 
 - **Question and purpose**
-- **Sub-questions:** each with where to look (primary sources first) and which of the sources above
+- **Sub-questions:** each with where to look (primary sources first)
+- **Tools:** the ones you picked, one line each on why, and any notable one you are leaving out
 - **Out of scope**
 - **Report:** outline, length and format, shaped by the purpose (decision memo, comparison table, literature review, how-to)
 - **Estimate:** researchers, searches, sources to read, tokens, wall-clock time, and any paid or limited tool calls per connector
@@ -64,6 +67,8 @@ Without subagents, do the searches yourself, one sub-question at a time, keeping
 - Search for evidence against the leading answer.
 - Where sources disagree, show both and say which is stronger and why.
 - Send new researchers after gaps. Stop when two rounds of searching add nothing that changes the answer.
+
+You may add or drop a tool as findings come in; note why in the report. Ask first if it is paid or usage-limited and not in the approved plan.
 
 If the work will exceed the approved estimate by more than a quarter, stop and ask.
 
