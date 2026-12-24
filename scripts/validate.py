@@ -107,6 +107,8 @@ def main():
                 errors.append(f"{skill_md.relative_to(ROOT)}: missing")
             else:
                 add(skill_md, skill["name"], False)
+                if skill.get("user_only"):
+                    user_only.add(skill["name"])
 
     for d in (ROOT / "skills" / "custom").iterdir():
         if d.is_dir():

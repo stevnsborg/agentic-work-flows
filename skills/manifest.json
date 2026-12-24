@@ -1,5 +1,5 @@
 {
-  "$comment": "Third-party skill sources. Edit this file, then run `python3 scripts/sync_skills.py` (add --update to bump to the latest upstream commit).",
+  "$comment": "Third-party skill sources. Edit this file, then run `python3 scripts/sync_skills.py` (add --update to bump to the latest upstream commit). \"user_only\": true makes scripts/link.py set disable-model-invocation on the plugin copy, so only you can start the skill.",
   "sources": [
     {
       "repo": "mattpocock/skills",
@@ -12,8 +12,8 @@
         { "name": "handoff", "path": "skills/productivity/handoff" },
         { "name": "tdd", "path": "skills/engineering/tdd" },
         { "name": "to-spec", "path": "skills/engineering/to-spec" },
-        { "name": "code-review", "path": "skills/engineering/code-review" },
-        { "name": "diagnosing-bugs", "path": "skills/engineering/diagnosing-bugs" },
+        { "name": "code-review", "path": "skills/engineering/code-review", "user_only": true },
+        { "name": "diagnosing-bugs", "path": "skills/engineering/diagnosing-bugs", "user_only": true },
         { "name": "codebase-design", "path": "skills/engineering/codebase-design" },
         { "name": "setup-matt-pocock-skills", "path": "skills/engineering/setup-matt-pocock-skills" }
       ]
@@ -24,12 +24,12 @@
       "license": "Apache-2.0",
       "license_files": ["LICENSE", "NOTICE"],
       "skills": [
-        { "name": "caveman", "path": "skills/caveman" },
+        { "name": "caveman", "path": "skills/caveman", "user_only": true },
         { "name": "ultracave", "path": "skills/ultracave" },
         { "name": "megacave", "path": "skills/megacave" },
-        { "name": "caveman-commit", "path": "skills/caveman-commit" },
-        { "name": "caveman-review", "path": "skills/caveman-review" },
-        { "name": "caveman-compress", "path": "skills/caveman-compress" }
+        { "name": "caveman-commit", "path": "skills/caveman-commit", "user_only": true },
+        { "name": "caveman-review", "path": "skills/caveman-review", "user_only": true },
+        { "name": "caveman-compress", "path": "skills/caveman-compress", "user_only": true }
       ]
     },
     {
@@ -47,8 +47,8 @@
       "license": "Apache-2.0 (vendored skills); proprietary (document skills)",
       "license_files": [],
       "skills": [
-        { "name": "skill-creator", "path": "skills/skill-creator" },
-        { "name": "mcp-builder", "path": "skills/mcp-builder" },
+        { "name": "skill-creator", "path": "skills/skill-creator", "user_only": true },
+        { "name": "mcp-builder", "path": "skills/mcp-builder", "user_only": true },
         { "name": "docx", "path": "skills/docx", "vendor": false, "note": "Proprietary license; install with `npx skills add anthropics/skills --skill docx`" },
         { "name": "pdf", "path": "skills/pdf", "vendor": false, "note": "Proprietary license; install with `npx skills add anthropics/skills --skill pdf`" },
         { "name": "pptx", "path": "skills/pptx", "vendor": false, "note": "Proprietary license; install with `npx skills add anthropics/skills --skill pptx`" },

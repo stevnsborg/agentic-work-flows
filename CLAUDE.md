@@ -9,6 +9,7 @@ This repo stores skills, subagents and agentic workflows. It has no application 
 - Custom skills go in `skills/custom/<name>/SKILL.md`. Agents go in `agents/<name>.md`. Workflows go in `workflows/<name>/`. Start from `templates/`.
 - Everything in `skills/custom/`, `agents/` and `hooks/` ships in the plugin. Keep drafts and docs out of those folders.
 - A skill's frontmatter `name` must match its folder name.
+- New skills are user-only unless a workflow, agent or other skill needs Claude to start them, or they must trigger on their own. Custom: set `disable-model-invocation: true`. Third-party: set `"user_only": true` in the manifest.
 - Before vendoring a new source, check its license. Only vendor permissively licensed skills (MIT, Apache-2.0, ...). For anything else, add it to the manifest with `"vendor": false`.
 
 ## After any change
