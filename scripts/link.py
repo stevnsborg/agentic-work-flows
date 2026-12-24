@@ -58,10 +58,22 @@ def skill_dirs(manifest):
         yield d.name, d
 
 
+def make_user_only(skill_md):
+    """Set disable-model-invocation in a copied SKILL.md (vendored sources stay untouched)."""
+    text = skill_md.read_text(encoding="utf-8")
+    head, sep, body = text.partition("\n---\n")
+    if not (text.startswith("---\n") and sep):
+        sys.exit(f"error: {skill_md}: no frontmatter to add disable-model-invocation to")
+    lines = [l for l in head.split("\n") if not l.startswith("disable-model-invocation:")]
+    lines.append("disable-model-invocation: true")
+    skill_md.write_bytes(("\n".join(lines) + sep + body).encode("utf-8"))
+
+
 def build_plugin(manifest):
     """Copy skills, agents and hooks into plugin/ in the standard layout."""
     for sub in ("skills", "agents", "hooks"):
         shutil.rmtree(PLUGIN / sub, ignore_errors=True)
+    user_only = {s["name"] for source in manifest["sources"] for s in source["skills"] if s.get("user_only")}
     seen = {}
     pairs = []
     for name, src in skill_dirs(manifest):
@@ -72,6 +84,8 @@ def build_plugin(manifest):
         seen[name] = src
         shutil.copytree(src, PLUGIN / "skills" / name, ignore=IGNORE)
         pairs.append((src, PLUGIN / "skills" / name))
+        if name in user_only:
+            make_user_only(PLUGIN / "skills" / name / "SKILL.md")
     (PLUGIN / "agents").mkdir(parents=True, exist_ok=True)
     for f in agents():
         shutil.copy2(f, PLUGIN / "agents" / f.name)

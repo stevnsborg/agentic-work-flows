@@ -1,7 +1,7 @@
 ---
 name: my-skill
 description: One or two sentences saying what this skill does and WHEN to use it. Claude reads this to decide whether to load the skill, so name the triggers (phrases, file types, situations).
-# disable-model-invocation: true   # uncomment to make it slash-command only
+disable-model-invocation: true   # remove only if Claude must start it on its own
 ---
 
 # My Skill

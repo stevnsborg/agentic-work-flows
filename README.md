@@ -4,7 +4,7 @@ This repo holds the skills, agents and workflows used across this account's proj
 
 ## Use it with Claude Code
 
-The repo is a Claude Code **plugin marketplace** called `stevnsborg`. It publishes the whole library as one plugin, `awf`. Once you install it, Claude sees every skill and agent in every project. It picks a skill automatically when your request matches the skill's description, and you can also call one directly, for example `/awf:grill-me`.
+The repo is a Claude Code **plugin marketplace** called `stevnsborg`. It publishes the whole library as one plugin, `awf`. Once you install it, every skill and agent is available in every project. Most skills are **user-only**: you start them yourself, for example `/awf:grill-me`. Claude picks a skill on its own only when a workflow depends on it: `grilling`, `tdd`, `codebase-design`, `pre-pr-check`, `humanizer` and the `oa-*` skills.
 
 **On your machine (CLI, desktop app, IDE):** run this once, inside Claude Code:
 
@@ -139,6 +139,13 @@ scripts/
 | `mcp-builder` | anthropics/skills | Apache-2.0 | Guide for building MCP servers |
 
 ## Custom skills and agents
+
+**Research** (see [workflows/research](workflows/research/README.md)):
+
+| Name | Kind | What it does |
+|---|---|---|
+| `research` | skill | `/awf:research <topic>`: plan and cost estimate for your approval, then an evaluated, sourced report |
+| `researcher` | agent | Web research worker that the skill runs in parallel |
 
 **Owners' association assistant** (see [workflows/owners-association](workflows/owners-association/README.md) for setup and daily use):
 
