@@ -88,3 +88,5 @@ Save to `research/<YYYY-MM-DD>-<slug>.md`, following the approved outline:
 - **Sources:** title, link, date
 
 In the chat, give the answer in a few lines and point to the file.
+
+**Always end by suggesting a printable report of the findings,** and ask whether they want PDF or Word. If yes, build it from the saved report with the `pdf` or `docx` skill: title page, the same sections, readable tables and page numbers, and source links written out so they survive printing. If that skill isn't installed, say how to get it (`npx skills add anthropics/skills --skill pdf`) and offer a print-ready HTML file instead. Create the file; leave the actual printing to the user.

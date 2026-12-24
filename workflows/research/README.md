@@ -19,6 +19,7 @@
 4. Evaluate, fill gaps.
 5. Verify the key claims.
 6. Write `research/<date>-<slug>.md`.
+7. Suggest a printable PDF or Word report.
 
 ## Inputs / outputs
 
