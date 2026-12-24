@@ -61,6 +61,8 @@ End with: "Approve, change, or go cheaper?" Only a clear yes to this plan counts
 
 ## 3. Search
 
+Keep a search log from the first query, so the method report is built from records and not from memory. For every query, including framing and verification ones: tool, exact query text, filters, results returned, and whether it failed (rate limit, paywall, dead link). Researcher agents return their log with their findings.
+
 Give each sub-question to its own `researcher` agent, in parallel. Pass the question, the purpose, the scope, the sources to use, the trust rules that apply and a search budget. Never put private details (names, emails, internal project facts) in a search unless the user approved that.
 
 Without subagents, do the searches yourself, one sub-question at a time, keeping short notes per source.
@@ -96,10 +98,23 @@ Save to `research/<YYYY-MM-DD>-<slug>.md`, following the approved outline:
 - **Justification:** why the conclusion follows from the findings, the strongest case against it, and why that case doesn't win (or what it leaves open)
 - **Evidence table:** claim number, supporting quote or figure, source and location, verification result
 - **Disagreements and gaps**
-- **Method:** what was searched, what was left out
+- **Method report:** how the answer was reached, as set out in step 7
 - **Effort:** estimate against actual (researchers, searches, sources, tokens if reported, time)
 - **Sources:** title, link, date, trust tier
 
 In the chat, give the answer in a few lines and point to the file.
+
+## 7. Method report
+
+Include this in every report by default, also for a quick or test run that skipped other steps. The user doesn't have to ask.
+
+- **Screening counts:** results returned, unique sources after removing duplicates, seen by title only, abstract read, full text read, cited. Count from the search log; mark any figure you had to estimate.
+- **Query log:** every query, word for word, with its tool, result count and failures
+- **Selection criteria:** the tests a candidate had to pass, and any score or weighting. State them before searching and put them in the plan. If the choice was judgment with no formula, say so.
+- **Candidate table:** each serious candidate against each criterion, including those dropped and why
+- **Why these won:** what set the selected cases apart from the closest ones left out
+- **Limits:** what was not opened or checked, and any step of this skill that was skipped
+
+## Printable copy
 
 **Always end by suggesting a printable report of the findings,** and ask whether they want PDF or Word. If yes, build it from the saved report with the `pdf` or `docx` skill: title page, the same sections including the full evidence table, readable tables and page numbers, and source links written out so they survive printing. If that skill isn't installed, say how to get it (`npx skills add anthropics/skills --skill pdf`) and offer a print-ready HTML file instead. Create the file; leave the actual printing to the user.
